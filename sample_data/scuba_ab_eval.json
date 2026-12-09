@@ -1,0 +1,29 @@
+{
+  "propensity_batch": {
+    "arm_ids": ["ctrl_senior_bench", "trt_torque_matcher"],
+    "raw_logits": [
+      [500.0, -500.0],
+      [498.5, 500.0],
+      [-500.0, -499.0]
+    ],
+    "temperature": 1.0
+  },
+  "cuped_observations": [
+    {"request_id": "r1", "arm": "control", "outcome_y": 0.84, "covariate_x": 0.82},
+    {"request_id": "r2", "arm": "control", "outcome_y": 0.88, "covariate_x": 0.85},
+    {"request_id": "r3", "arm": "control", "outcome_y": 0.80, "covariate_x": 0.78},
+    {"request_id": "r4", "arm": "control", "outcome_y": 0.86, "covariate_x": 0.84},
+    {"request_id": "r5", "arm": "treatment", "outcome_y": 0.91, "covariate_x": 0.81},
+    {"request_id": "r6", "arm": "treatment", "outcome_y": 0.95, "covariate_x": 0.86},
+    {"request_id": "r7", "arm": "treatment", "outcome_y": 0.89, "covariate_x": 0.79},
+    {"request_id": "r8", "arm": "treatment", "outcome_y": 0.93, "covariate_x": 0.83}
+  ],
+  "probe_candidates": [
+    {"sample_id": "p1", "arm_id": "trt_torque_matcher", "logits": [4.2, 0.3], "label": 1, "score": 0.96},
+    {"sample_id": "p2", "arm_id": "trt_torque_matcher", "logits": [3.6, 0.7], "label": 1, "score": 0.91},
+    {"sample_id": "p3", "arm_id": "trt_torque_matcher", "logits": [0.4, 3.8], "label": 0, "score": 0.12},
+    {"sample_id": "p4", "arm_id": "ctrl_empty_arm", "logits": [0.1, 0.1], "label": 0, "score": 0.50},
+    {"sample_id": "p5", "arm_id": "ctrl_zero_pos", "logits": [0.2, 2.1], "label": 0, "score": 0.25},
+    {"sample_id": "p6", "arm_id": "ctrl_zero_pos", "logits": [0.1, 1.9], "label": 0, "score": 0.18}
+  ]
+}

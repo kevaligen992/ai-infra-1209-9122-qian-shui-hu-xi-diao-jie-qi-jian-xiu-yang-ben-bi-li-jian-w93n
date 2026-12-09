@@ -1,0 +1,30 @@
+{
+  "exp_id": "exp_second_stage_crackp_v1",
+  "expected_version": 1,
+  "arm_counts": [
+    {"arm_id": "ctrl_manual_gauge", "expected_ratio": 0.4, "observed_count": 400},
+    {"arm_id": "trt_digital_crackp_rerank", "expected_ratio": 0.3, "observed_count": 300},
+    {"arm_id": "trt_dual_bench_qa", "expected_ratio": 0.3, "observed_count": 300}
+  ],
+  "ip_creep_readings_bar": [
+    100000.0001,
+    100000.0003,
+    100000.0002,
+    100000.0004,
+    100000.0001,
+    100000.0002
+  ],
+  "cracking_pressure_constant_mbar": [1.85, 1.85, 1.85, 1.85, 1.85],
+  "rework_events": [
+    {
+      "event_id": "rw-9122-01",
+      "exp_id": "exp_second_stage_crackp_v1",
+      "arm_id": "trt_digital_crackp_rerank",
+      "total_serviced": 120,
+      "freeflow_faults": 11,
+      "ip_leak_faults": 7,
+      "mean_ip_creep_bar": 0.58,
+      "recorded_at_utc": "2026-06-15T12:00:00Z"
+    }
+  ]
+}

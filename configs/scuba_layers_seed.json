@@ -1,0 +1,66 @@
+{
+  "layers": [
+    {
+      "layer_id": "layer_first_stage_din",
+      "domain_stage": "din_first_stage",
+      "salt": "salt-din-diaphragm-2026a",
+      "mutual_exclusion_group": "grp_first_stage_bench",
+      "priority": 90,
+      "default_arm": "ctrl_senior_bench",
+      "allowed_arms": ["ctrl_senior_bench", "trt_torque_matcher"]
+    },
+    {
+      "layer_id": "layer_first_stage_yoke",
+      "domain_stage": "yoke_first_stage",
+      "salt": "salt-yoke-hpseat-2026b",
+      "mutual_exclusion_group": "grp_first_stage_bench",
+      "priority": 80,
+      "default_arm": "ctrl_standard_yoke",
+      "allowed_arms": ["ctrl_standard_yoke", "trt_acoustic_leak_ranker"]
+    },
+    {
+      "layer_id": "layer_second_stage_balanced",
+      "domain_stage": "balanced_second_stage",
+      "salt": "salt-balanced-crackp-2026c",
+      "mutual_exclusion_group": "grp_second_stage_calib",
+      "priority": 95,
+      "default_arm": "ctrl_manual_gauge",
+      "allowed_arms": ["ctrl_manual_gauge", "trt_digital_crackp_rerank", "trt_dual_bench_qa"]
+    }
+  ],
+  "exclusion_rules": [
+    {
+      "rule_id": "ex_din_torque_blocks_second_digital",
+      "source_layer": "layer_first_stage_din",
+      "source_arm": "trt_torque_matcher",
+      "blocked_layer": "layer_second_stage_balanced",
+      "blocked_arms": ["trt_digital_crackp_rerank"],
+      "priority": 120,
+      "tie_breaker_key": "010_din_safety",
+      "override_arm": "ctrl_manual_gauge",
+      "reason_code": "MUTEX_DIN_TORQUE_OVERRIDE"
+    },
+    {
+      "rule_id": "ex_second_dual_qa_blocks_yoke_acoustic",
+      "source_layer": "layer_second_stage_balanced",
+      "source_arm": "trt_dual_bench_qa",
+      "blocked_layer": "layer_first_stage_yoke",
+      "blocked_arms": ["trt_acoustic_leak_ranker"],
+      "priority": 110,
+      "tie_breaker_key": "020_dual_qa_guard",
+      "override_arm": "ctrl_standard_yoke",
+      "reason_code": "MUTEX_SECOND_QA_OVERRIDE"
+    },
+    {
+      "rule_id": "ex_yoke_acoustic_blocks_second_digital",
+      "source_layer": "layer_first_stage_yoke",
+      "source_arm": "trt_acoustic_leak_ranker",
+      "blocked_layer": "layer_second_stage_balanced",
+      "blocked_arms": ["trt_digital_crackp_rerank"],
+      "priority": 85,
+      "tie_breaker_key": "030_yoke_bench",
+      "override_arm": "ctrl_manual_gauge",
+      "reason_code": "MUTEX_YOKE_BENCH_OVERRIDE"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+services:
+  scuba-reg-ab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: scuba-reg-ab
+    ports:
+      - "22122:8000"
+    environment:
+      SCUBA_REG_DB_PATH: /app/var/scuba_reg_ab.sqlite
+      SCUBA_REG_POLICY_PATH: /app/configs/regulator_ab_policy.json
+      SCUBA_REG_LAYERS_PATH: /app/configs/scuba_layers_seed.json
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3).read()"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s

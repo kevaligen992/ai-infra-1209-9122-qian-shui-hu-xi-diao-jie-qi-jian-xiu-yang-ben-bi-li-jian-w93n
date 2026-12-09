@@ -1,0 +1,52 @@
+{
+  "requests": [
+    {
+      "request_id": "req-dive-9122-001",
+      "shop_id": "shop_sanya_bay",
+      "supervisor_id": "sup_lin_07",
+      "regulator_brand": "Apeks",
+      "stage_type": "din_first_stage",
+      "requested_at_utc": "2026-06-15T08:30:00Z",
+      "urgency_tier": "expedite_liveaboard",
+      "features": {
+        "historical_first_pass": 0.94,
+        "brand_tenure_months": 38.0,
+        "bench_queue_depth": 2.0,
+        "logit_ctrl": 2.4,
+        "logit_trt": 3.1
+      }
+    },
+    {
+      "request_id": "req-dive-9122-002",
+      "shop_id": "shop_bohol_reef",
+      "supervisor_id": "sup_chen_12",
+      "regulator_brand": "Scubapro",
+      "stage_type": "balanced_second_stage",
+      "requested_at_utc": "2026-06-15T16:45:00+08:00",
+      "urgency_tier": "standard",
+      "features": {
+        "historical_first_pass": 0.89,
+        "brand_tenure_months": 24.0,
+        "bench_queue_depth": 4.0,
+        "logit_ctrl": 1.8,
+        "logit_trt": 2.9
+      }
+    },
+    {
+      "request_id": "req-dive-9122-003",
+      "shop_id": "shop_sipadan_pier",
+      "supervisor_id": "sup_wu_03",
+      "regulator_brand": "AquaLung",
+      "stage_type": "yoke_first_stage",
+      "requested_at_utc": "2026-06-15T11:10:00Z",
+      "urgency_tier": "expedite",
+      "features": {
+        "historical_first_pass": 0.91,
+        "brand_tenure_months": 19.0,
+        "bench_queue_depth": 1.0,
+        "logit_ctrl": 2.0,
+        "logit_trt": 2.3
+      }
+    }
+  ]
+}

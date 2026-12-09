@@ -1,0 +1,70 @@
+{
+  "policy_id": "scuba-reg-ab-2026-q2",
+  "srm_p_threshold": 0.001,
+  "welford_eps": 1e-12,
+  "ood_temperature": 1.45,
+  "ood_energy_threshold": -1.15,
+  "default_breaker_thresholds": {
+    "max_freeflow_rate": 0.045,
+    "max_ip_leak_rate": 0.03,
+    "max_ip_creep_bar": 0.45,
+    "min_samples_to_trip": 20
+  },
+  "experiments": [
+    {
+      "exp_id": "exp_din_first_stage_v1",
+      "layer_id": "layer_first_stage_din",
+      "salt": "salt-din-diaphragm-2026a",
+      "exp_start_utc": "2026-01-01T00:00:00Z",
+      "exp_end_utc": "2026-12-31T23:59:59Z",
+      "traffic_ranges": [[0, 10000]],
+      "control_arm": "ctrl_senior_bench",
+      "treatment_arms": ["trt_torque_matcher"],
+      "arm_allocations": {
+        "ctrl_senior_bench": 5000,
+        "trt_torque_matcher": 5000
+      },
+      "max_freeflow_rate": 0.045,
+      "priority": 90,
+      "version": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "exp_id": "exp_yoke_seat_check_v1",
+      "layer_id": "layer_first_stage_yoke",
+      "salt": "salt-yoke-hpseat-2026b",
+      "exp_start_utc": "2026-01-01T00:00:00Z",
+      "exp_end_utc": "2026-12-31T23:59:59Z",
+      "traffic_ranges": [[0, 10000]],
+      "control_arm": "ctrl_standard_yoke",
+      "treatment_arms": ["trt_acoustic_leak_ranker"],
+      "arm_allocations": {
+        "ctrl_standard_yoke": 5000,
+        "trt_acoustic_leak_ranker": 5000
+      },
+      "max_freeflow_rate": 0.04,
+      "priority": 80,
+      "version": 1,
+      "status": "ACTIVE"
+    },
+    {
+      "exp_id": "exp_second_stage_crackp_v1",
+      "layer_id": "layer_second_stage_balanced",
+      "salt": "salt-balanced-crackp-2026c",
+      "exp_start_utc": "2026-01-01T00:00:00Z",
+      "exp_end_utc": "2026-12-31T23:59:59Z",
+      "traffic_ranges": [[0, 10000]],
+      "control_arm": "ctrl_manual_gauge",
+      "treatment_arms": ["trt_digital_crackp_rerank", "trt_dual_bench_qa"],
+      "arm_allocations": {
+        "ctrl_manual_gauge": 4000,
+        "trt_digital_crackp_rerank": 3000,
+        "trt_dual_bench_qa": 3000
+      },
+      "max_freeflow_rate": 0.035,
+      "priority": 95,
+      "version": 1,
+      "status": "ACTIVE"
+    }
+  ]
+}
